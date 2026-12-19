@@ -1,6 +1,7 @@
 ---
 import Layout from '../layout/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Contact from '../components/Contact.astro';
 import Terminal from '../components/Terminal.astro';
 import Tools from '../components/Tools.astro';
 import { projects } from '../data/projects';
@@ -17,6 +18,9 @@ const year = new Date().getFullYear();
       <nav class="text-muted flex gap-6">
         <a href="#work" class="hover:text-ink transition-colors">
           work
+        </a>
+        <a href="#contact" class="hover:text-ink transition-colors">
+          contact
         </a>
         <a
           href="https://github.com/surla"
@@ -65,6 +69,7 @@ const year = new Date().getFullYear();
           <ProjectCard project={project} index={index} />
         ))}
       </section>
+      <Contact />
     </main>
 
     <footer class="border-line text-muted flex flex-wrap justify-between gap-4 border-t py-8 text-xs">
