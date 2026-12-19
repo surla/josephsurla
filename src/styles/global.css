@@ -1,1 +1,52 @@
 @import 'tailwindcss';
+
+@font-face {
+  font-family: 'Commit Mono';
+  src: url('/fonts/CommitMono-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-mono:
+    'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-paper: #f6f5ef;
+  --color-ink: #1d1e1b;
+  --color-muted: #6c6e66;
+  --color-line: #dcdad0;
+  --color-accent: #3b7a35;
+  --color-accent-soft: #e3eedc;
+}
+
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: #141513;
+      --color-ink: #e8e7e1;
+      --color-muted: #959789;
+      --color-line: #2c2e29;
+      --color-accent: #8cc97f;
+      --color-accent-soft: #1f2b1c;
+    }
+  }
+
+  html {
+    font-family: var(--font-mono);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-paper);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
