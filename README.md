@@ -1,43 +1,91 @@
-# Astro Starter Kit: Minimal
+# josephsurla
+
+Personal portfolio site for Joseph Surla, built with [Astro](https://astro.build) and [Tailwind CSS v4](https://tailwindcss.com).
+
+## Tech stack
+
+- **[Astro 7](https://docs.astro.build)**: static site framework
+- **[Tailwind CSS 4](https://tailwindcss.com/docs)**: styling, loaded through the `@tailwindcss/vite` plugin
+- **[Commit Mono](https://commitmono.com)**: variable font, self-hosted from `public/fonts/`
+- **[Prettier](https://prettier.io)** with `prettier-plugin-astro`: code formatting
+
+## Getting started
+
+### Prerequisites
+
+- Node.js `>=22.23.4` (see `engines` in `package.json`)
+- [pnpm](https://pnpm.io)
+
+### Install and run
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm install
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The dev server runs at <http://localhost:4321>.
 
-## 🚀 Project Structure
+To run it in the background instead:
 
-Inside of your Astro project, you'll see the following folders and files:
+```sh
+pnpm astro dev --background
+pnpm astro dev status   # check whether it is running
+pnpm astro dev logs     # view server output
+pnpm astro dev stop     # stop it
+```
+
+## Commands
+
+Run these from the project root:
+
+| Command                        | Action                                        |
+| :----------------------------- | :-------------------------------------------- |
+| `pnpm install`                 | Install dependencies                          |
+| `pnpm dev`                     | Start the dev server at `localhost:4321`      |
+| `pnpm build`                   | Build the production site to `./dist/`        |
+| `pnpm preview`                 | Preview the production build locally          |
+| `pnpm astro ...`               | Run Astro CLI commands (`astro add`, `check`) |
+| `pnpm exec prettier --write .` | Format the codebase                           |
+| `pnpm exec prettier --check .` | Check formatting without writing changes      |
+
+## Project structure
 
 ```text
 /
-├── public/
+├── public/                 # Static assets served as-is
+│   ├── favicon.ico
+│   ├── favicon.svg
+│   └── fonts/
+│       └── CommitMono-Variable.woff2
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── layout/
+│   │   └── Layout.astro    # Shared page layout
+│   ├── pages/
+│   │   └── index.astro     # Home page (/)
+│   └── styles/
+│       └── global.css      # Tailwind import and @font-face rules
+├── astro.config.mjs        # Astro config (registers the Tailwind Vite plugin)
+├── .prettierrc.json        # Prettier config
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Astro turns each `.astro` or `.md` file in `src/pages/` into a route named after the file. See the [routing guide](https://docs.astro.build/en/guides/routing/) for details.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Styling
 
-Any static assets, like images, can be placed in the `public/` directory.
+`src/styles/global.css` imports Tailwind and defines the `Commit Mono` font face (weights 200–700). Import this stylesheet from the layout so every page gets Tailwind utilities and the font.
 
-## 🧞 Commands
+## Code style
 
-All commands are run from the root of the project, from a terminal:
+Formatting is set in `.prettierrc.json` and `.editorconfig`:
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `pnpm install`         | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+- 2-space indentation, LF line endings
+- Single quotes and semicolons
+- `.astro` files are formatted with `prettier-plugin-astro`
 
-## 👀 Want to learn more?
+`.vscode/extensions.json` recommends the official Astro VS Code extension.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Resources
+
+- [Astro documentation](https://docs.astro.build)
+- [Tailwind CSS documentation](https://tailwindcss.com/docs)
