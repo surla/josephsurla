@@ -10,8 +10,8 @@
 
 @theme {
   --font-sans:
-    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    sans-serif;
+    'Atkinson Hyperlegible Next Variable', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
   --font-mono:
     'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -39,7 +39,6 @@
 
   html {
     font-family: var(--font-sans);
-    font-feature-settings: 'cv11', 'ss01';
     background-color: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
