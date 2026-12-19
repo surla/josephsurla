@@ -1,20 +1,19 @@
 ---
 import { profileLinks } from '../data/links';
+import SectionHeading from './SectionHeading.astro';
 ---
 
 <section
   id="contact"
-  class="scroll-mt-8 pb-16"
+  class="scroll-mt-8 pb-24"
   aria-labelledby="contact-heading"
 >
-  <h2
+  <SectionHeading
     id="contact-heading"
-    class="text-muted mb-5 text-xs tracking-wide uppercase"
-  >
-    Contact
-  </h2>
-  <p class="text-ink text-xl font-semibold">Let's connect.</p>
-  <p class="text-muted mt-2 max-w-md">
+    eyebrow="Contact"
+    title="Let's connect."
+  />
+  <p class="text-ink/70 -mt-4 max-w-md text-lg">
     The best way to reach me is on LinkedIn.
   </p>
 
@@ -24,12 +23,12 @@ import { profileLinks } from '../data/links';
         <a
           href={link.href}
           rel="me noopener"
-          class="group flex items-baseline justify-between gap-4 py-4"
+          class="group flex items-center justify-between gap-4 py-5"
         >
-          <span class="text-ink group-hover:text-accent font-semibold transition-colors">
+          <span class="text-ink group-hover:text-accent text-xl font-bold tracking-tight transition-colors">
             {link.label}
           </span>
-          <span class="text-muted group-hover:text-accent flex items-baseline gap-3 text-sm transition-colors">
+          <span class="text-muted group-hover:text-accent flex items-center gap-3 font-mono text-sm transition-colors">
             <span class="hidden sm:inline">{link.display}</span>
             <span
               class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
