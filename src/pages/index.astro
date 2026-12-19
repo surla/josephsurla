@@ -1,17 +1,83 @@
 ---
+import Layout from '../layout/Layout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Terminal from '../components/Terminal.astro';
+import Tools from '../components/Tools.astro';
+import { projects } from '../data/projects';
+
+const year = new Date().getFullYear();
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Joseph Surla — Software Engineer</title>
-  </head>
-  <body>
-    <h1>Joseph Surla</h1>
-    <p>Software Engineer</p>
-  </body>
-</html>
+<Layout>
+  <div class="mx-auto max-w-3xl px-6 sm:px-10">
+    <header class="flex items-center justify-between py-8 text-sm">
+      <a href="/" class="text-ink font-semibold">
+        joseph surla
+      </a>
+      <nav class="text-muted flex gap-6">
+        <a href="#work" class="hover:text-ink transition-colors">
+          work
+        </a>
+        <a
+          href="https://github.com/surla"
+          class="hover:text-ink transition-colors"
+        >
+          github ↗
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="grid items-center gap-12 pt-12 pb-20 sm:pt-20 md:grid-cols-[1fr_17rem]">
+        <div>
+          <p class="text-accent text-sm">Software engineer</p>
+          <h1 class="text-ink mt-4 text-3xl leading-tight font-semibold text-balance sm:text-4xl">
+            I build thoughtful software, from the interface to the API behind
+            it.
+          </h1>
+          <p class="text-muted mt-6 max-w-md">
+            I work across the TypeScript stack: polished frontends,
+            well-structured backends, and well-tested code.
+          </p>
+        </div>
+        <Terminal />
+      </section>
+
+      <Tools />
+
+      <section
+        id="work"
+        class="scroll-mt-8 pb-16"
+        aria-labelledby="work-heading"
+      >
+        <div class="mb-2 flex items-baseline justify-between">
+          <h2
+            id="work-heading"
+            class="text-muted text-xs tracking-wide uppercase"
+          >
+            Selected work
+          </h2>
+          <p class="text-muted hidden text-xs sm:block">
+            goi <span class="text-accent">→</span> kaerutype.com
+          </p>
+        </div>
+        {projects.map((project, index) => (
+          <ProjectCard project={project} index={index} />
+        ))}
+      </section>
+    </main>
+
+    <footer class="border-line text-muted flex flex-wrap justify-between gap-4 border-t py-8 text-xs">
+      <p>© {year} Joseph Surla</p>
+      <p>
+        Set in Commit Mono · Built with{' '}
+        <a
+          href="https://astro.build"
+          class="hover:text-ink underline underline-offset-4"
+        >
+          Astro
+        </a>
+      </p>
+    </footer>
+  </div>
+</Layout>

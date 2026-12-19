@@ -1,0 +1,103 @@
+---
+// A small terminal that types out real commands from my projects, one at a
+// time. Shows the first command and its output statically when motion is
+// reduced.
+const steps = [
+  {
+    dir: '~/kaerutype',
+    command: 'pnpm dev',
+    output: 'ready on localhost:5173',
+  },
+  {
+    dir: '~/goi',
+    command: 'curl localhost:3000/health',
+    output: '{"status":"ok"}',
+  },
+  {
+    dir: '~/goi',
+    command: 'pnpm check',
+    output: 'typecheck · format · tests ✓',
+  },
+];
+const first = steps[0]!;
+---
+
+<figure
+  class="terminal border-line bg-paper relative overflow-hidden rounded-lg border text-sm"
+  aria-label="Terminal running commands from my projects"
+  data-steps={JSON.stringify(steps)}
+>
+  <div class="border-line flex items-center gap-1.5 border-b px-4 py-3">
+    <span class="bg-line size-2.5 rounded-full"></span>
+    <span class="bg-line size-2.5 rounded-full"></span>
+    <span class="bg-line size-2.5 rounded-full"></span>
+    <span class="text-muted ml-3 text-xs" data-dir>
+      {first.dir}
+    </span>
+  </div>
+  <div class="h-28 px-4 py-5" aria-hidden="true">
+    <p class="flex items-center">
+      <span class="text-accent mr-2">$</span>
+      <span class="text-ink" data-command>
+        {first.command}
+      </span>
+      <span class="caret bg-accent"></span>
+    </p>
+    <p class="text-muted mt-2 break-all" data-output>
+      {first.output}
+    </p>
+  </div>
+</figure>
+
+<style>
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .caret {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type Step = { dir: string; command: string; output: string };
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('.terminal').forEach((root) => {
+    const steps: Step[] = JSON.parse(root.dataset.steps ?? '[]');
+    const dir = root.querySelector<HTMLElement>('[data-dir]')!;
+    const command = root.querySelector<HTMLElement>('[data-command]')!;
+    const output = root.querySelector<HTMLElement>('[data-output]')!;
+    if (reduced.matches || steps.length === 0) return;
+
+    const run = async () => {
+      for (let i = 0; ; i = (i + 1) % steps.length) {
+        const step = steps[i]!;
+        dir.textContent = step.dir;
+        command.textContent = '';
+        output.textContent = '';
+        await sleep(600);
+        for (let n = 1; n <= step.command.length; n++) {
+          command.textContent = step.command.slice(0, n);
+          await sleep(55 + Math.random() * 70);
+        }
+        await sleep(450);
+        output.textContent = step.output;
+        await sleep(2200);
+      }
+    };
+    run();
+  });
+</script>

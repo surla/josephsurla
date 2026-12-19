@@ -1,0 +1,126 @@
+---
+// Tools as a list grouped by layer. Logos come from Simple Icons and render in
+// the ink color; hovering a row shows the brand color. Tools without a logo get
+// a two-letter monogram.
+import {
+  siCloudflareworkers,
+  siEslint,
+  siFastify,
+  siJavascript,
+  siNodedotjs,
+  siPnpm,
+  siPosthog,
+  siPrettier,
+  siReact,
+  siTailwindcss,
+  siTypescript,
+  siVite,
+  siVitest,
+  type SimpleIcon,
+} from 'simple-icons';
+import { languages, toolGroups } from '../data/tools';
+
+const icons: Record<string, SimpleIcon> = {
+  TypeScript: siTypescript,
+  JavaScript: siJavascript,
+  React: siReact,
+  Vite: siVite,
+  'Tailwind CSS': siTailwindcss,
+  'Node.js': siNodedotjs,
+  Fastify: siFastify,
+  'Cloudflare Workers': siCloudflareworkers,
+  PostHog: siPosthog,
+  pnpm: siPnpm,
+  Vitest: siVitest,
+  ESLint: siEslint,
+  Prettier: siPrettier,
+};
+
+// Near-black brand colors would vanish in dark mode; use the accent instead.
+const hoverColor = (hex?: string) => {
+  if (!hex) return 'var(--color-accent)';
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const luminance = (0.2126 * r! + 0.7152 * g! + 0.0722 * b!) / 255;
+  return luminance < 0.2 ? 'var(--color-accent)' : `#${hex}`;
+};
+
+const groups = toolGroups.map((group) => ({
+  label: group.label,
+  items: group.tools.map((tool) => ({
+    name: tool,
+    icon: icons[tool],
+    monogram: tool.slice(0, 2),
+  })),
+}));
+---
+
+<section class="pb-16" aria-labelledby="tools-heading">
+  <h2
+    id="tools-heading"
+    class="text-muted mb-5 text-xs tracking-wide uppercase"
+  >
+    Tools I work with
+  </h2>
+
+  <div class="border-line flex flex-wrap items-center gap-x-6 gap-y-2 border-b pb-4">
+    <ul
+      class="flex flex-wrap items-center gap-x-6 gap-y-2"
+      aria-label="Languages"
+    >
+      {languages.map((name) => {
+        const icon = icons[name];
+        return (
+          <li class="flex items-center gap-2.5">
+            {icon && (
+              <svg
+                viewBox="0 0 24 24"
+                class="text-accent size-5 shrink-0 fill-current"
+                aria-hidden="true"
+              >
+                <path d={icon.path} />
+              </svg>
+            )}
+            <span class="text-ink font-semibold">{name}</span>
+          </li>
+        );
+      })}
+    </ul>
+    <span class="text-muted text-xs">at every layer</span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-x-8 gap-y-8 pt-6 md:grid-cols-4">
+    {groups.map((group) => (
+      <div>
+        <h3 class="text-accent mb-3 text-xs tracking-wide uppercase">
+          {group.label}
+        </h3>
+        <ul>
+          {group.items.map((item) => (
+            <li
+              class="group border-line flex items-center gap-3 border-b py-2 text-sm last:border-b-0"
+              style={`--brand: ${hoverColor(item.icon?.hex)}`}
+            >
+              {item.icon ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  class="text-ink/70 size-3.5 shrink-0 fill-current transition-colors duration-200 group-hover:text-(--brand)"
+                  aria-hidden="true"
+                >
+                  <path d={item.icon.path} />
+                </svg>
+              ) : (
+                <span
+                  class="text-ink/70 flex size-3.5 shrink-0 items-center justify-center text-[9px] leading-none font-semibold transition-colors duration-200 group-hover:text-(--brand)"
+                  aria-hidden="true"
+                >
+                  {item.monogram}
+                </span>
+              )}
+              <span class="text-ink/85">{item.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
