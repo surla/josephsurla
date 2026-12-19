@@ -1,0 +1,45 @@
+---
+import { profileLinks } from '../data/links';
+---
+
+<section
+  id="contact"
+  class="scroll-mt-8 pb-16"
+  aria-labelledby="contact-heading"
+>
+  <h2
+    id="contact-heading"
+    class="text-muted mb-5 text-xs tracking-wide uppercase"
+  >
+    Contact
+  </h2>
+  <p class="text-ink text-xl font-semibold">Let's connect.</p>
+  <p class="text-muted mt-2 max-w-md">
+    The best way to reach me is on LinkedIn.
+  </p>
+
+  <ul class="border-line mt-6 border-t">
+    {profileLinks.map((link) => (
+      <li class="border-line border-b">
+        <a
+          href={link.href}
+          rel="me noopener"
+          class="group flex items-baseline justify-between gap-4 py-4"
+        >
+          <span class="text-ink group-hover:text-accent font-semibold transition-colors">
+            {link.label}
+          </span>
+          <span class="text-muted group-hover:text-accent flex items-baseline gap-3 text-sm transition-colors">
+            <span class="hidden sm:inline">{link.display}</span>
+            <span
+              class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
