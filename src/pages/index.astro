@@ -1,21 +1,24 @@
 ---
 import Layout from '../layout/Layout.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import Contact from '../components/Contact.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import Terminal from '../components/Terminal.astro';
 import Tools from '../components/Tools.astro';
+import { profileLinks } from '../data/links';
 import { projects } from '../data/projects';
 
 const year = new Date().getFullYear();
+const github = profileLinks.find((link) => link.label === 'GitHub');
 ---
 
 <Layout>
-  <div class="mx-auto max-w-3xl px-6 sm:px-10">
-    <header class="flex items-center justify-between py-8 text-sm">
-      <a href="/" class="text-ink font-semibold">
-        joseph surla
+  <div class="mx-auto max-w-4xl px-6 sm:px-10">
+    <header class="flex items-center justify-between py-8">
+      <a href="/" class="text-ink text-lg font-bold tracking-tight">
+        Joseph Surla
       </a>
-      <nav class="text-muted flex gap-6">
+      <nav class="text-muted flex gap-6 font-mono text-sm">
         <a href="#work" class="hover:text-ink transition-colors">
           work
         </a>
@@ -24,7 +27,7 @@ const year = new Date().getFullYear();
         </a>
         <a
           href="https://github.com/surla"
-          class="hover:text-ink transition-colors"
+          class="hover:text-ink hidden transition-colors sm:inline"
         >
           github ↗
         </a>
@@ -32,50 +35,74 @@ const year = new Date().getFullYear();
     </header>
 
     <main>
-      <section class="grid items-center gap-12 pt-12 pb-20 sm:pt-20 md:grid-cols-[1fr_17rem]">
+      <section class="grid items-center gap-12 pt-10 pb-24 sm:pt-16 md:grid-cols-[1fr_18rem]">
         <div>
-          <p class="text-accent text-sm">Software engineer</p>
-          <h1 class="text-ink mt-4 text-3xl leading-tight font-semibold text-balance sm:text-4xl">
-            I build thoughtful software, from the interface to the API behind
-            it.
+          <p class="border-line bg-surface text-ink/80 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono text-xs">
+            <span
+              class="bg-accent size-1.5 rounded-full"
+              aria-hidden="true"
+            ></span>
+            Software Engineer · Full-stack TypeScript
+          </p>
+          <h1 class="text-ink mt-6 text-4xl leading-[1.1] font-bold tracking-tight text-balance sm:text-5xl">
+            I build thoughtful software, from the interface to the{' '}
+            <span class="text-accent">API behind it.</span>
           </h1>
-          <p class="text-muted mt-6 max-w-md">
+          <p class="text-ink/70 mt-6 max-w-lg text-lg leading-relaxed">
             I work across the TypeScript stack: polished frontends,
             well-structured backends, and well-tested code.
           </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#work"
+              class="bg-ink text-paper hover:bg-accent rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
+            >
+              View my work ↓
+            </a>
+            {github && (
+              <a
+                href={github.href}
+                rel="me noopener"
+                class="border-line text-ink hover:border-accent hover:text-accent bg-surface rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors"
+              >
+                GitHub ↗
+              </a>
+            )}
+          </div>
         </div>
         <Terminal />
       </section>
 
-      <Tools />
-
       <section
         id="work"
-        class="scroll-mt-8 pb-16"
+        class="scroll-mt-8 pb-24"
         aria-labelledby="work-heading"
       >
-        <div class="mb-2 flex items-baseline justify-between">
-          <h2
-            id="work-heading"
-            class="text-muted text-xs tracking-wide uppercase"
-          >
-            Selected work
-          </h2>
-          <p class="text-muted hidden text-xs sm:block">
-            goi <span class="text-accent">→</span> kaerutype.com
+        <SectionHeading
+          id="work-heading"
+          eyebrow="Projects"
+          title="Selected work"
+        >
+          <p class="text-muted font-mono text-xs">
+            goi <span class="text-accent">→</span> powers kaerutype.com
           </p>
+        </SectionHeading>
+        <div class="space-y-6">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
         </div>
-        {projects.map((project, index) => (
-          <ProjectCard project={project} index={index} />
-        ))}
       </section>
+
+      <Tools />
+
       <Contact />
     </main>
 
-    <footer class="border-line text-muted flex flex-wrap justify-between gap-4 border-t py-8 text-xs">
+    <footer class="border-line text-muted flex flex-wrap justify-between gap-4 border-t py-8 font-mono text-xs">
       <p>© {year} Joseph Surla</p>
       <p>
-        Set in Commit Mono · Built with{' '}
+        Set in Inter & Commit Mono · Built with{' '}
         <a
           href="https://astro.build"
           class="hover:text-ink underline underline-offset-4"

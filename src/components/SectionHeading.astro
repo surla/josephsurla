@@ -1,0 +1,27 @@
+---
+// A section title: a small mono label above a large heading, with optional
+// content on the right (such as a note or a link).
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+}
+
+const { id, eyebrow, title } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+  <div>
+    <p class="text-accent flex items-center gap-2 font-mono text-xs tracking-widest uppercase">
+      <span class="bg-accent h-px w-6" aria-hidden="true"></span>
+      {eyebrow}
+    </p>
+    <h2
+      id={id}
+      class="text-ink mt-3 text-2xl font-bold tracking-tight sm:text-3xl"
+    >
+      {title}
+    </h2>
+  </div>
+  <slot />
+</div>

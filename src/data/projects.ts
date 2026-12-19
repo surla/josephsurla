@@ -1,6 +1,17 @@
+import kaerutypeImage from '../assets/kaerutype.png';
+import goiImage from '../assets/goi.png';
+
 export interface ProjectLink {
   label: string;
   href: string;
+  /** Icon shown before the label. */
+  icon?: 'play' | 'code';
+}
+
+export interface ProjectImage {
+  /** Import the file from src/assets so Astro can optimize it. */
+  src: ImageMetadata;
+  alt: string;
 }
 
 export interface Project {
@@ -16,6 +27,8 @@ export interface Project {
   features: string[];
   stack: string[];
   links: ProjectLink[];
+  /** Screenshot shown at the top of the card. A placeholder shows until it is set. */
+  image?: ProjectImage;
 }
 
 export const projects: Project[] = [
@@ -42,9 +55,17 @@ export const projects: Project[] = [
       'Cloudflare Workers',
     ],
     links: [
-      { label: 'Play', href: 'https://kaerutype.com' },
-      { label: 'Source', href: 'https://github.com/surla/kaerutype' },
+      { label: 'Play', href: 'https://kaerutype.com', icon: 'play' },
+      {
+        label: 'Source',
+        href: 'https://github.com/surla/kaerutype',
+        icon: 'code',
+      },
     ],
+    image: {
+      src: kaerutypeImage,
+      alt: 'KaeruType round in progress, showing the word 傘 with its reading かさ and a 30 second timer',
+    },
   },
   {
     name: 'Goi',
@@ -60,6 +81,12 @@ export const projects: Project[] = [
       'Interactive OpenAPI docs',
     ],
     stack: ['Node.js', 'TypeScript', 'Fastify', 'Vitest'],
-    links: [{ label: 'Source', href: 'https://github.com/surla/goi' }],
+    links: [
+      { label: 'Source', href: 'https://github.com/surla/goi', icon: 'code' },
+    ],
+    image: {
+      src: goiImage,
+      alt: 'Example Goi API request for two random N5 words and its JSON response',
+    },
   },
 ];

@@ -9,10 +9,14 @@
 }
 
 @theme {
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
   --font-mono:
     'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --color-paper: #f6f5ef;
+  --color-surface: #fdfdf9;
   --color-ink: #1d1e1b;
   --color-muted: #6c6e66;
   --color-line: #dcdad0;
@@ -24,6 +28,7 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --color-paper: #141513;
+      --color-surface: #1b1c19;
       --color-ink: #e8e7e1;
       --color-muted: #959789;
       --color-line: #2c2e29;
@@ -33,7 +38,8 @@
   }
 
   html {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
     background-color: var(--color-paper);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
